@@ -7,7 +7,6 @@
     <title>BOLIGERIA BLOG | Premium African Music & News</title>
     <link rel="shortcut icon" href="logo.png" type="image/png">
 
-
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -17,19 +16,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            DEFAULT: '#1264D8', // Primary blue
-                            dark: '#0B2D5C', // Dark blue
-                            light: '#EAF3FF', // Light blue
-                            bg: '#F5F7FA', // Light grey
-                            text: '#172B4D', // Main text
-                            accent: '#36B37E' // Green highlight
+                            DEFAULT: '#1264D8',
+                            dark: '#0B2D5C',
+                            light: '#EAF3FF',
+                            bg: '#F5F7FA',
+                            text: '#172B4D',
+                            accent: '#36B37E'
                         }
                     },
                     fontFamily: {
@@ -62,12 +60,8 @@
         }
         
         @keyframes marquee {
-            0% {
-                transform: translateX(100%);
-            }
-            100% {
-                transform: translateX(-100%);
-            }
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
         }
         
         .animate-marquee {
@@ -246,8 +240,8 @@
 
             <!-- Logo -->
             <div onclick="switchTab('home')" class="cursor-pointer flex items-center space-x-3 group">
-                <div class="w-11 h-11 bg-gradient-to-tr from-brand-dark to-brand text-white font-black text-xl rounded-xl flex items-center justify-center shadow-md shadow-brand/20 group-hover:scale-105 transition">
-                    <img src="logo.png" alt="Logo">
+                <div class="w-11 h-11 bg-gradient-to-tr from-brand-dark to-brand text-white font-black text-xl rounded-xl flex items-center justify-center shadow-md shadow-brand/20 group-hover:scale-105 transition overflow-hidden">
+                    <img src="logo.png" onerror="this.style.display='none'; this.parentElement.innerText='BB';" alt="Logo" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <h1 class="font-black text-xl sm:text-2xl leading-none text-brand-dark tracking-tight">
@@ -678,7 +672,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
                     <div class="bg-gradient-to-b from-brand-light to-white p-4 rounded-2xl border border-blue-100 text-center shadow-sm">
                         <div class="relative w-48 h-48 mx-auto mb-4 rounded-2xl overflow-hidden border-4 border-white shadow-md">
-                            <img src="kingfresh.png" alt="King Fresh (Razak) CEO" class="w-full h-full object-cover">
+                            <img src="kingfresh.png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'" alt="King Fresh (Razak) CEO" class="w-full h-full object-cover">
                         </div>
                         <h2 class="text-xl font-extrabold text-brand-dark">King Fresh (Razak)</h2>
                         <p class="text-xs font-bold text-brand uppercase tracking-wider mt-0.5">Founder & CEO</p>
@@ -872,48 +866,86 @@
             </div>
         </div>
 
-        <!-- TAB 11: ADMIN DASHBOARD -->
+        <!-- TAB 11: ADMIN DASHBOARD (FULL PERSISTENT MANAGEMENT) -->
         <div id="tab-admin" class="tab-content space-y-6 hidden">
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
                     <div>
                         <span class="bg-emerald-100 text-emerald-800 font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">
-                            <i class="fa-solid fa-shield-check mr-1"></i> Authenticated Session
+                            <i class="fa-solid fa-database mr-1"></i> Permanent Server Storage Active
                         </span>
                         <h2 class="text-2xl font-black text-brand-dark mt-1">Administrator Control Center</h2>
+                        <p class="text-xs text-slate-500">All uploaded songs, news posts, and artist profiles are saved permanently to your server.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="lockAdminPortal()" class="bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs px-3 py-2 rounded-xl border border-red-200 transition flex items-center gap-1">
                             <i class="fa-solid fa-lock"></i> Lock
                         </button>
-                        <button onclick="openModal('add-song-modal')" class="bg-brand text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-blue-600 transition flex items-center gap-1">
+                        <button onclick="openModal('add-song-modal')" class="bg-brand text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-blue-600 transition flex items-center gap-1 shadow">
                             <i class="fa-solid fa-music"></i> Upload Song
                         </button>
-                        <button onclick="openModal('add-artist-modal')" class="bg-purple-600 text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-purple-700 transition flex items-center gap-1">
+                        <button onclick="openModal('add-artist-modal')" class="bg-purple-600 text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-purple-700 transition flex items-center gap-1 shadow">
                             <i class="fa-solid fa-user-plus"></i> Add Artist
                         </button>
-                        <button onclick="openModal('add-news-modal')" class="bg-amber-600 text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-amber-700 transition flex items-center gap-1">
+                        <button onclick="openModal('add-news-modal')" class="bg-amber-600 text-white font-bold text-xs px-3 py-2 rounded-xl hover:bg-amber-700 transition flex items-center gap-1 shadow">
                             <i class="fa-solid fa-newspaper"></i> Post News
                         </button>
                     </div>
                 </div>
 
+                <!-- Dashboard Stats -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     <div class="p-4 bg-brand-light rounded-xl border border-blue-100">
                         <span class="text-xs text-brand font-bold uppercase">Total Songs</span>
-                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-songs">6</div>
+                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-songs">0</div>
                     </div>
                     <div class="p-4 bg-brand-light rounded-xl border border-blue-100">
                         <span class="text-xs text-brand font-bold uppercase">Total Articles</span>
-                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-articles">2</div>
+                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-articles">0</div>
                     </div>
                     <div class="p-4 bg-brand-light rounded-xl border border-blue-100">
                         <span class="text-xs text-brand font-bold uppercase">Total Artists</span>
-                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-artists">4</div>
+                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-artists">0</div>
                     </div>
                     <div class="p-4 bg-brand-light rounded-xl border border-blue-100">
                         <span class="text-xs text-brand font-bold uppercase">MP3 Downloads</span>
-                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-downloads">14,300</div>
+                        <div class="text-2xl font-black text-brand-dark mt-1" id="stat-total-downloads">0</div>
+                    </div>
+                </div>
+
+                <!-- Admin Management Lists (Delete Songs, News, Artists) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Manage Songs -->
+                    <div class="bg-brand-bg p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-extrabold text-sm text-brand-dark uppercase tracking-wider mb-3 flex items-center justify-between">
+                            <span><i class="fa-solid fa-music text-brand mr-1.5"></i> Manage Uploaded Songs</span>
+                            <span class="text-[11px] font-normal text-slate-500">Click trash to delete permanently</span>
+                        </h3>
+                        <div id="admin-songs-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Manage News Posts -->
+                    <div class="bg-brand-bg p-4 rounded-2xl border border-slate-200">
+                        <h3 class="font-extrabold text-sm text-brand-dark uppercase tracking-wider mb-3 flex items-center justify-between">
+                            <span><i class="fa-solid fa-newspaper text-amber-600 mr-1.5"></i> Manage News Posts</span>
+                            <span class="text-[11px] font-normal text-slate-500">Click trash to delete permanently</span>
+                        </h3>
+                        <div id="admin-news-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Artists -->
+                <div class="bg-brand-bg p-4 rounded-2xl border border-slate-200 mt-6">
+                    <h3 class="font-extrabold text-sm text-brand-dark uppercase tracking-wider mb-3 flex items-center justify-between">
+                        <span><i class="fa-solid fa-user-astronaut text-purple-600 mr-1.5"></i> Manage Artist Profiles</span>
+                        <span class="text-[11px] font-normal text-slate-500">Click trash to remove artist</span>
+                    </h3>
+                    <div id="admin-artists-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <!-- Populated by JS -->
                     </div>
                 </div>
             </div>
@@ -1042,13 +1074,13 @@
         </div>
     </div>
 
-    <!-- ADD SONG MODAL (Device File Uploads) -->
+    <!-- ADD SONG MODAL (Server File Uploads) -->
     <div id="add-song-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button onclick="closeModal('add-song-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            <h3 class="text-xl font-extrabold text-brand-dark">Upload Song From Phone/Device</h3>
+            <h3 class="text-xl font-extrabold text-brand-dark">Upload Song Permanently</h3>
 
-            <form onsubmit="handleAdminUploadSong(event)" class="space-y-3">
+            <form id="form-upload-song" onsubmit="handleAdminUploadSong(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Song Title</label>
                     <input type="text" id="upload-song-title" required placeholder="e.g. New Hit Track" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-brand">
@@ -1068,14 +1100,14 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Song Cover Image (Select from Phone)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Song Cover Image (JPG/PNG)</label>
                     <input type="file" id="upload-cover-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-light file:text-brand hover:file:bg-brand hover:file:text-white transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Audio MP3 File (Select from Phone)</label>
-                    <input type="file" id="upload-audio-file" accept="audio/mp3,audio/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-600 hover:file:text-white transition">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Audio MP3 File</label>
+                    <input type="file" id="upload-audio-file" accept="audio/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-600 hover:file:text-white transition">
                 </div>
-                <button type="submit" class="w-full bg-brand text-white font-bold py-3 rounded-xl text-xs hover:bg-blue-600 transition shadow">Publish Song</button>
+                <button type="submit" id="btn-submit-song" class="w-full bg-brand text-white font-bold py-3 rounded-xl text-xs hover:bg-blue-600 transition shadow">Publish Song Forever</button>
             </form>
         </div>
     </div>
@@ -1100,10 +1132,10 @@
                     <textarea id="artist-input-bio" rows="4" required placeholder="Write artist history, background, and contact info..." class="w-full p-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-brand"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Profile Picture (Select from Phone)</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Profile Picture</label>
                     <input type="file" id="artist-input-img" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-600 hover:file:text-white transition">
                 </div>
-                <button type="submit" class="w-full bg-purple-600 text-white font-bold py-3 rounded-xl text-xs hover:bg-purple-700 transition shadow">Save Artist Profile</button>
+                <button type="submit" id="btn-submit-artist" class="w-full bg-purple-600 text-white font-bold py-3 rounded-xl text-xs hover:bg-purple-700 transition shadow">Save Artist Forever</button>
             </form>
         </div>
     </div>
@@ -1121,7 +1153,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Category / Tag</label>
-                    <input type="text" id="news-input-cat" required placeholder="e.g. 🔥 BREAKING ENTERTAINMENT NEWS!" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-brand">
+                    <select id="news-input-cat" class="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-brand">
+                        <option value="GHANA ENTERTAINMENT">GHANA ENTERTAINMENT</option>
+                        <option value="CULTURAL FESTIVALS">CULTURAL FESTIVALS</option>
+                        <option value="BREAKING NEWS">BREAKING NEWS</option>
+                    </select>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Short Snippet (Summary)</label>
@@ -1132,10 +1168,10 @@
                     <textarea id="news-input-content" rows="4" required placeholder="Full article body..." class="w-full p-2.5 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-brand"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">News Picture (Select from Phone)</label>
-                    <input type="file" id="news-input-img" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-600 hover:file:text-white transition">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">News Picture</label>
+                    <input type="file" id="news-input-img" accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-600 hover:file:text-white transition">
                 </div>
-                <button type="submit" class="w-full bg-amber-600 text-white font-bold py-3 rounded-xl text-xs hover:bg-amber-700 transition shadow">Publish News Post</button>
+                <button type="submit" id="btn-submit-news" class="w-full bg-amber-600 text-white font-bold py-3 rounded-xl text-xs hover:bg-amber-700 transition shadow">Publish News Forever</button>
             </form>
         </div>
     </div>
@@ -1148,7 +1184,7 @@
             <h2 id="modal-article-title" class="text-2xl font-black text-brand-dark leading-tight">Article Title</h2>
             <p id="modal-article-meta" class="text-xs text-slate-400">By Boligeria Desk</p>
             <img id="modal-article-img" src="" class="w-full h-64 object-cover rounded-xl border border-slate-200" alt="News Image">
-            <div id="modal-article-content" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+            <div id="modal-article-content" class="text-sm text-slate-700 leading-relaxed space-y-3 whitespace-pre-line"></div>
         </div>
     </div>
 
@@ -1161,7 +1197,7 @@
                 <h3 id="modal-artist-name" class="text-xl font-extrabold text-brand-dark">Artist Name</h3>
                 <p id="modal-artist-genre" class="text-xs font-bold text-brand uppercase tracking-wider mt-0.5">Genre</p>
             </div>
-            <p id="modal-artist-bio" class="text-xs text-slate-600 leading-relaxed text-left bg-brand-bg p-3 rounded-xl border border-slate-200">Artist biography and history goes here...</p>
+            <p id="modal-artist-bio" class="text-xs text-slate-600 leading-relaxed text-left bg-brand-bg p-3 rounded-xl border border-slate-200 max-h-48 overflow-y-auto custom-scrollbar">Artist biography and history goes here...</p>
 
             <div class="pt-2">
                 <p class="text-xs font-bold text-brand-dark mb-2">Connect on Social Media:</p>
@@ -1185,153 +1221,59 @@
 
     <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
     <script>
-        // Global Application State Data
-        let songsData = [{
-            id: 0,
-            title: "Back to Sender",
-            artist: "Salusa Bwoy ft. Rulling King",
-            genre: "Afrobeats",
-            cover: "back.jpg",
-            audioFile: "Salusa-Back to Sender-ft-Rulling King (Produced By Qobrahbeatz).mp3",
-            streams: 100,
-            downloads: 20
-        }, {
-            id: 1,
-            title: "Boligeria Remix",
-            artist: "Saxces ft The Biggest, Rulling King, Nasty Bwoy, G Bwoy, Gammer",
-            genre: "Afrobeats",
-            cover: "b.jpg",
-            audioFile: "Saxces-Bulgaria Remix-ft Boli All Stars (Produced By Qobrahbeatz)-2.mp3",
-            streams: 51,
-            downloads: 100
-        }, {
-            id: 2,
-            title: "Level City",
-            artist: "The Biggest",
-            genre: "singing",
-            cover: "levelcitylogo.jpg",
-            audioFile: "The Biggest - Level City - Prod by Fuji-2.mp3",
-            streams: 100,
-            downloads: 31
-        }, {
-            id: 3,
-            title: "Boyela Nyeyela",
-            artist: "Gammer Gh",
-            genre: "singing / Dancehall",
-            cover: "gammer.jpg",
-            audioFile: "Gammer-Bo Yella Nye Yella (Produced By Qobrahbeatz).mp3",
-            streams: 5,
-            downloads: 20
-        }, {
-            id: 4,
-            title: "Poverty",
-            artist: "The Biggest ft wizkhing",
-            genre: "singing",
-            cover: "IMG_0108.jpg",
-            audioFile: "Wizkhing -Poverty -ft- The Biggest  (produced By Qobrahbeatz).mp3",
-            streams: 4300,
-            downloads: 1500
-        }, {
-            id: 5,
-            title: "Alima",
-            artist: "King Ratty ft Nasty Bwoy",
-            genre: "singing",
-            cover: "ratty.jpg",
-            audioFile: "alima.mp3",
-            streams: 12,
-            downloads: 15
-        }];
+        const API_URL = 'api.php';
+        const FALLBACK_COVER = "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80";
+        const FALLBACK_NEWS = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80";
+        const FALLBACK_ARTIST = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80";
 
-        let newsArticles = [{
-            id: 0,
-            title: "🔥G BWOY SET TO HOST A BIG SHOW IN BOLI🔥! 🎤🎶",
-            category: "🔥 BREAKING ENTERTAINMENT NEWS! 🔥",
-            author: "Boligeria Editor",
-            date: "December 19, 2026",
-            img: "gbwoy.jpg",
-            snippet: "G BWOY is set to host a massive musical show in Boli on 19th December 2026. Get ready for an unforgettable night of music and entertainment!.",
-            content: "Excitement is building as talented Boligeria music star G BWOY prepares to host a major musical show in Boli, Upper West Region, Ghana, on 19th December 2026. The upcoming event promises an exciting atmosphere filled with music, entertainment, dancing and unforgettable performances. G BWOY is calling on fans, music lovers and supporters to get ready for this special occasion as Boli prepares to experience an exciting night of entertainment. Event Details: Artist: G BWOY Event: Musical Show Date: 19th December 2026 Location: Boli, Upper West Region, Ghana Stay connected to Boligeria Blog for more updates, announcements and details about the upcoming show🔥."
-        }, {
-            id: 1,
-            title: "SAXCES ANNOUNCES BOLIGERIA CONCERT IN BOLI, UPPER WEST REGION! 🎤🎶",
-            category: "🔥 BREAKING ENTERTAINMENT NEWS! 🔥",
-            author: "Boligeria Editor",
-            date: "December 20, 2026",
-            img: "saxcesc.jpg",
-            snippet: "History is about to be made in Boli as Saxces announces the upcoming Boligeria Concert, marking a major milestone for the Boligeria music scene.",
-            content: "Saxces is set to become the first boligeria artist to host a concept in Boli, Bringing music, entertainment and excitement to the people. This historic move is expected to put Boli music on a bigger stage and give loacal talents more recognition."
-        }];
+        let songsData = [];
+        let newsArticles = [];
+        let artistsData = [];
 
-        let artistsData = [{
-            id: 0,
-            name: "G bwoy",
-            genre: "SINGER / SONG WRITER",
-            img: "gboy.jpg",
-            bio: "G Bwoy, whose real name is Gafuri, is a talented Ghanaian music artist from Boli in the Upper West Region of Ghana. At just 20 years old, he is pursuing his passion for music and working to make his mark in the Ghanaian music industry. G Bwoy began his music journey in 2018, showing his interest and dedication to music from an early stage. With his ambition, creativity, and passion for entertaining listeners, he continues to build his musical identity and connect with fans. As an artist representing Boli, G Bwoy aims to showcase his talent to a wider audience and contribute to the growth of music in the Upper West Region and Ghana as a whole. For bookings, collaborations, and business enquiries, contact G Bwoy on +233 53 084 2226. Stay connected with G Bwoy through KING FRESH MUSIC & BOLIGERIA BLOG for his latest songs, updates, and music releases",
-            socials: {
-                facebook: "https://facebook.com",
-                instagram: "https://instagram.com",
-                whatsapp: "https://whatsapp.com"
-            }
-        }, {
-            id: 1,
-            name: "Rulling King",
-            genre: "RAPPER / DANCEHALL",
-            img: "rulling.png",
-            bio: "Rulling King, born Anas, is an emerging Ghanaian music artist from Boli in the Upper West Region of Ghana. At 22 years old, he has developed a strong passion for music and has been pursuing his musical journey for many years. As both a singer and a rapper, Rulling King brings versatility and creativity to his craft, using music as a platform to express himself and connect with listeners. His ability to combine singing and rap reflects his dedication to exploring different musical styles and developing his own artistic identity. He aspires to take his talent beyond his hometown and represent Boli and the Upper West Region on a broader national and international stage. With a clear vision for his musical future and a determination to grow, Rulling King continues to pursue his dreams, one song at a time. For bookings, collaborations, and business enquiries: Contact: 0596162930 Rulling King — A voice, a flow, a vision.",
-            socials: {
-                facebook: "https://facebook.com",
-                instagram: "https://instagram.com",
-                twitter: "https://twitter.com"
-            }
-        }, {
-            id: 2,
-            name: "Saxces",
-            genre: "AFROBEATS ARTIST",
-            img: "saxcesprofile.png",
-            bio: "Saxces (Karim) is a passionate and determined 23-year-old musician hailing from Boli in the Upper West Region, widely recognized for his tireless work ethic, creative talent, and deep commitment to his craft as he strives to elevate the local music scene, make a lasting impact across Ghana, and bring national recognition to his hometown—follow his journey as this promising artist continues to rise",
-            socials: {
-                facebook: "https://facebook.com",
-                instagram: "https://instagram.com",
-                whatsapp: "https://whatsapp.com"
-            }
-        }, {
-            id: 3,
-            name: "The Biggest",
-            genre: "SINGER / PERFORMER",
-            img: "IMG_0108.JPG",
-            bio: "The Biggest, whose real name is Razak, is a talented Ghanaian musician from Boli in the Upper West Region of Ghana. He is an ambitious and passionate artist known for his dedication to music and his ability to connect with listeners through meaningful songs and powerful performances. The Biggest began his musical journey in 2019, driven by his passion for music and determination to make a lasting impact on the Ghanaian music scene. Since then, he has continued to develop his talent, creativity, and unique musical identity.One of his notable songs is “Poverty,” a track that reflects his musical journey and stands out among his releases. With his talent, hard work, and commitment to his craft, The Biggest continues to pursue his dream of reaching a wider audience and representing Boli and the Upper West Region on the national and international music stage.As an artist with big dreams and a strong passion for entertainment.",
-            socials: {
-                facebook: "https://facebook.com",
-                instagram: "https://instagram.com"
-            }
-        }];
-
-        // Audio Player State Variables
         let currentSongIndex = 0;
         let isPlaying = false;
         const audioEngine = document.getElementById('audio-engine');
-
-        // Admin Passcode State
         let isAdminLoggedIn = false;
-        const ADMIN_PASSCODE = "kingfresh2026";
 
-        // Application Initialization & Deep Link Routing
-        window.addEventListener('load', () => {
+        // Fetch permanent data from PHP backend on load
+        async function loadDatabase() {
+            try {
+                const res = await fetch(`${API_URL}?action=get_all&t=${Date.now()}`);
+                const json = await res.json();
+                if (json.status === 'success') {
+                    songsData = json.data.songs || [];
+                    newsArticles = json.data.news || [];
+                    artistsData = json.data.artists || [];
+                    isAdminLoggedIn = !!json.isAdmin;
+                }
+            } catch (err) {
+                console.error("Failed to connect to api.php. Ensure you are running on a PHP server:", err);
+            }
+
+            refreshAllUI();
+            if (songsData.length > 0 && !audioEngine.src) {
+                loadAudioTrack(0, false);
+            }
+        }
+
+        function refreshAllUI() {
             renderSongGrid('all');
             renderNewsGrid();
             renderTopCharts();
             renderArtistsGrid();
-            loadAudioTrack(currentSongIndex, false);
+            renderAdminLists();
+            updateAdminStats();
+        }
+
+        window.addEventListener('load', async () => {
+            await loadDatabase();
 
             audioEngine.addEventListener('timeupdate', updateAudioProgress);
             audioEngine.addEventListener('ended', nextSong);
 
-            // Handle Direct URL Hashes on Page Load
             setTimeout(handleUrlRouting, 150);
         });
 
-        // URL Deep-Linking & Hash Router
         function handleUrlRouting() {
             const hash = window.location.hash;
             if (!hash) return;
@@ -1344,12 +1286,9 @@
                     playSong(foundIndex);
 
                     setTimeout(() => {
-                        const element = document.getElementById(`song-card-${foundIndex}`);
+                        const element = document.getElementById(`song-card-${songsData[foundIndex].id}`);
                         if (element) {
-                            element.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center'
-                            });
+                            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
                             element.classList.add('ring-4', 'ring-brand');
                             setTimeout(() => element.classList.remove('ring-4', 'ring-brand'), 2000);
                         }
@@ -1365,17 +1304,13 @@
             }
         }
 
-        // Navigation Tab Switcher
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             const targetTab = document.getElementById(`tab-${tabId}`);
             if (targetTab) {
                 targetTab.classList.remove('hidden');
             }
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function toggleMobileMenu() {
@@ -1392,12 +1327,14 @@
 
         // ================= AUDIO PLAYER ENGINE =================
         function loadAudioTrack(index, autoPlay = true) {
+            if (!songsData[index]) return;
             currentSongIndex = index;
             const song = songsData[currentSongIndex];
 
             document.getElementById('player-title').innerText = song.title;
             document.getElementById('player-artist').innerText = song.artist;
-            document.getElementById('player-cover').src = song.cover;
+            document.getElementById('player-cover').src = song.cover || FALLBACK_COVER;
+            document.getElementById('player-cover').onerror = function() { this.src = FALLBACK_COVER; };
 
             audioEngine.src = song.audioFile;
             audioEngine.load();
@@ -1406,12 +1343,13 @@
                 audioEngine.play().then(() => {
                     isPlaying = true;
                     updatePlayButtonIcon();
+                    incrementSongStat(song.id, 'streams');
                 }).catch(err => console.log("Audio play deferred or file missing:", err));
             }
         }
 
         function togglePlayPause() {
-            if (!audioEngine.src) {
+            if (!audioEngine.src && songsData.length > 0) {
                 loadAudioTrack(0, true);
                 return;
             }
@@ -1437,11 +1375,13 @@
         }
 
         function prevSong() {
+            if (songsData.length === 0) return;
             currentSongIndex = (currentSongIndex - 1 + songsData.length) % songsData.length;
             loadAudioTrack(currentSongIndex, true);
         }
 
         function nextSong() {
+            if (songsData.length === 0) return;
             currentSongIndex = (currentSongIndex + 1) % songsData.length;
             loadAudioTrack(currentSongIndex, true);
         }
@@ -1465,77 +1405,33 @@
             return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
         }
 
-        // ================= DYNAMIC FILE DOWNLOAD SYSTEM =================
-        function generateSyntheticAudioBlob(songTitle, artistName) {
-            const sampleRate = 44100;
-            const durationSeconds = 3;
-            const numSamples = sampleRate * durationSeconds;
-            const buffer = new Uint8Array(44 + numSamples * 2);
-
-            const writeString = (offset, string) => {
-                for (let i = 0; i < string.length; i++) buffer[offset + i] = string.charCodeAt(i);
-            };
-
-            writeString(0, 'RIFF');
-            new DataView(buffer.buffer).setUint32(4, 36 + numSamples * 2, true);
-            writeString(8, 'WAVE');
-            writeString(12, 'fmt ');
-            new DataView(buffer.buffer).setUint32(16, 16, true);
-            new DataView(buffer.buffer).setUint16(20, 1, true);
-            new DataView(buffer.buffer).setUint16(22, 1, true);
-            new DataView(buffer.buffer).setUint32(24, sampleRate, true);
-            new DataView(buffer.buffer).setUint32(28, sampleRate * 2, true);
-            new DataView(buffer.buffer).setUint16(32, 2, true);
-            new DataView(buffer.buffer).setUint16(34, 16, true);
-            writeString(36, 'data');
-            new DataView(buffer.buffer).setUint32(40, numSamples * 2, true);
-
-            const view = new DataView(buffer.buffer);
-            for (let i = 0; i < numSamples; i++) {
-                const sample = Math.sin(2 * Math.PI * 440 * (i / sampleRate)) * 16384;
-                view.setInt16(44 + i * 2, sample, true);
-            }
-
-            return new Blob([buffer], {
-                type: 'audio/mpeg'
-            });
+        async function incrementSongStat(songId, type) {
+            const fd = new FormData();
+            fd.append('action', 'increment_stat');
+            fd.append('id', songId);
+            fd.append('type', type);
+            try {
+                await fetch(API_URL, { method: 'POST', body: fd });
+            } catch (e) {}
         }
 
         async function triggerSongDownload(index) {
             const song = songsData[index];
-            song.downloads += 1;
+            if (!song) return;
 
+            song.downloads = (parseInt(song.downloads) || 0) + 1;
             renderSongGrid('all');
             renderTopCharts();
+            updateAdminStats();
+            incrementSongStat(song.id, 'downloads');
 
             const fileName = `${song.artist} - ${song.title} [BoligeriaBlog.com].mp3`;
-
-            try {
-                const response = await fetch(song.audioFile, {
-                    method: 'HEAD'
-                });
-                if (response.ok) {
-                    const downloadAnchor = document.createElement("a");
-                    downloadAnchor.href = song.audioFile;
-                    downloadAnchor.download = fileName;
-                    document.body.appendChild(downloadAnchor);
-                    downloadAnchor.click();
-                    document.body.removeChild(downloadAnchor);
-                    return;
-                }
-            } catch (err) {
-                console.warn("Local path not reachable, falling back to blob generator:", err);
-            }
-
-            const blob = generateSyntheticAudioBlob(song.title, song.artist);
-            const blobUrl = URL.createObjectURL(blob);
             const downloadAnchor = document.createElement("a");
-            downloadAnchor.href = blobUrl;
+            downloadAnchor.href = song.audioFile;
             downloadAnchor.download = fileName;
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             document.body.removeChild(downloadAnchor);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
         }
 
         function downloadCurrentSong() {
@@ -1544,21 +1440,23 @@
 
         function copySongLink(index) {
             const song = songsData[index];
+            if (!song) return;
             const songSlug = song.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
             const shareUrl = `${window.location.origin}${window.location.pathname}#song-${songSlug}`;
 
             navigator.clipboard.writeText(shareUrl).then(() => {
-                alert(`Direct link copied for "${song.title}"! Anyone who pastes this link will open straight to this song and start playing/ready for download.`);
+                alert(`Direct link copied for "${song.title}"!`);
             });
         }
 
         function copyNewsLink(id) {
-            const article = newsArticles.find(a => a.id === id);
+            const article = newsArticles.find(a => String(a.id) === String(id));
+            if (!article) return;
             const articleSlug = article.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
             const shareUrl = `${window.location.origin}${window.location.pathname}#news-${articleSlug}`;
 
             navigator.clipboard.writeText(shareUrl).then(() => {
-                alert(`Direct link copied for news article! Anyone who pastes this link will open straight to this story.`);
+                alert(`Direct link copied for news article!`);
             });
         }
 
@@ -1567,17 +1465,24 @@
             const homeGrid = document.getElementById('home-songs-grid');
             const allGrid = document.getElementById('all-songs-grid');
 
-            let list = [...songsData];
+            let list = songsData.map((song, idx) => ({ ...song, originalIndex: idx }));
             if (filter === 'trending') {
                 list.sort((a, b) => b.streams - a.streams);
+            }
+
+            if (list.length === 0) {
+                const emptyMsg = `<p class="col-span-full text-xs text-slate-500 text-center py-8">No songs uploaded yet.</p>`;
+                if (homeGrid) homeGrid.innerHTML = emptyMsg;
+                if (allGrid) allGrid.innerHTML = emptyMsg;
+                return;
             }
 
             const html = list.map(song => `
         <div id="song-card-${song.id}" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
           <div class="flex gap-4 items-center">
-            <div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0">
-              <img src="${song.cover}" class="w-full h-full object-cover" alt="${song.title}">
-              <button onclick="playSong(${song.id})" class="absolute inset-0 bg-brand-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+              <img src="${song.cover}" onerror="this.src='${FALLBACK_COVER}'" class="w-full h-full object-cover" alt="${song.title}">
+              <button onclick="playSong(${song.originalIndex})" class="absolute inset-0 bg-brand-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                 <div class="w-9 h-9 bg-brand text-white rounded-full flex items-center justify-center text-xs shadow-lg">
                   <i class="fa-solid fa-play ml-0.5"></i>
                 </div>
@@ -1590,25 +1495,29 @@
               <p class="text-xs text-slate-500 truncate">${song.artist}</p>
               
               <div class="flex items-center space-x-3 mt-2 text-[11px] text-slate-400">
-                <span><i class="fa-solid fa-headphones text-brand"></i> ${(song.streams / 1000).toFixed(1)}k</span>
+                <span><i class="fa-solid fa-headphones text-brand"></i> ${song.streams >= 1000 ? (song.streams / 1000).toFixed(1) + 'k' : song.streams}</span>
                 <span><i class="fa-solid fa-download text-emerald-600"></i> ${song.downloads}</span>
               </div>
             </div>
 
             <div class="flex flex-col space-y-2">
-              <button onclick="playSong(${song.id})" class="w-8 h-8 rounded-lg bg-brand-light text-brand hover:bg-brand hover:text-white transition flex items-center justify-center text-xs" title="Play Track">
+              <button onclick="playSong(${song.originalIndex})" class="w-8 h-8 rounded-lg bg-brand-light text-brand hover:bg-brand hover:text-white transition flex items-center justify-center text-xs" title="Play Track">
                 <i class="fa-solid fa-play"></i>
               </button>
-              <button onclick="copySongLink(${song.id})" class="w-8 h-8 rounded-lg bg-blue-50 text-brand hover:bg-brand hover:text-white transition flex items-center justify-center text-xs" title="Copy Direct Share Link">
+              <button onclick="copySongLink(${song.originalIndex})" class="w-8 h-8 rounded-lg bg-blue-50 text-brand hover:bg-brand hover:text-white transition flex items-center justify-center text-xs" title="Copy Direct Share Link">
                 <i class="fa-solid fa-link"></i>
               </button>
             </div>
           </div>
 
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="triggerSongDownload(${song.id})" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button onclick="triggerSongDownload(${song.originalIndex})" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
               <i class="fa-solid fa-download"></i> Download MP3
             </button>
+            ${isAdminLoggedIn ? `
+            <button onclick="deleteSong(${song.id})" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold py-1.5 px-2.5 rounded-lg text-xs transition" title="Delete Song">
+              <i class="fa-solid fa-trash"></i>
+            </button>` : ''}
           </div>
         </div>
       `).join('');
@@ -1621,27 +1530,40 @@
             const container = document.getElementById('home-news-container');
             const allNewsGrid = document.getElementById('all-news-grid');
 
+            if (newsArticles.length === 0) {
+                const emptyMsg = `<p class="col-span-full text-xs text-slate-500 text-center py-8">No news articles published yet.</p>`;
+                if (container) container.innerHTML = emptyMsg;
+                if (allNewsGrid) allNewsGrid.innerHTML = emptyMsg;
+                return;
+            }
+
             const html = newsArticles.map(article => `
         <article id="news-card-${article.id}" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 group">
-          <img src="${article.img}" class="w-full sm:w-44 h-45 object-cover rounded-xl shrink-0" alt="News Image">
+          <img src="${article.img}" onerror="this.src='${FALLBACK_NEWS}'" class="w-full sm:w-44 h-44 object-cover rounded-xl shrink-0 bg-slate-100" alt="News Image">
           <div class="flex flex-col justify-between flex-1">
             <div>
               <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold mb-1">
                 <span class="text-brand uppercase">${article.category}</span>
                 <span>${article.date}</span>
               </div>
-              <h4 onclick="openArticleModal(${article.id})" class="font-bold text-sm text-brand-dark group-hover:text-brand cursor-pointer transition line-clamp-2">
+              <h4 onclick="openArticleModal('${article.id}')" class="font-bold text-sm text-brand-dark group-hover:text-brand cursor-pointer transition line-clamp-2">
                 ${article.title}
               </h4>
               <p class="text-xs text-slate-500 line-clamp-2 mt-1">${article.snippet}</p>
             </div>
-            <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">
-              <button onclick="openArticleModal(${article.id})" class="text-brand font-bold text-xs hover:underline text-left">
+            <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 gap-2">
+              <button onclick="openArticleModal('${article.id}')" class="text-brand font-bold text-xs hover:underline text-left">
                 Read Full Story →
               </button>
-              <button onclick="copyNewsLink(${article.id})" class="bg-brand-light text-brand hover:bg-brand hover:text-white px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1" title="Copy Article Link">
-                <i class="fa-solid fa-link"></i> Share Link
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyNewsLink('${article.id}')" class="bg-brand-light text-brand hover:bg-brand hover:text-white px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1" title="Copy Article Link">
+                  <i class="fa-solid fa-link"></i> Share
+                </button>
+                ${isAdminLoggedIn ? `
+                <button onclick="deleteNews('${article.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2.5 py-1 rounded-lg text-xs font-bold transition" title="Delete Post">
+                  <i class="fa-solid fa-trash"></i>
+                </button>` : ''}
+              </div>
             </div>
           </div>
         </article>
@@ -1653,23 +1575,27 @@
 
         function renderTopCharts() {
             const topList = document.getElementById('top-chart-list');
-            const sorted = [...songsData].sort((a, b) => b.downloads - a.downloads);
-
             if (!topList) return;
+
+            const sorted = songsData
+                .map((song, idx) => ({ ...song, originalIndex: idx }))
+                .sort((a, b) => b.downloads - a.downloads)
+                .slice(0, 6);
+
             topList.innerHTML = sorted.map((song, i) => `
         <div class="flex items-center justify-between p-2 rounded-xl hover:bg-brand-light/50 transition">
-          <div class="flex items-center space-x-3">
-            <span class="font-black text-sm text-brand w-4">${i + 1}</span>
-            <div>
-              <h5 class="font-bold text-xs text-brand-dark line-clamp-1">${song.title}</h5>
-              <p class="text-[10px] text-slate-400">${song.artist}</p>
+          <div class="flex items-center space-x-3 min-w-0">
+            <span class="font-black text-sm text-brand w-4 shrink-0">${i + 1}</span>
+            <div class="min-w-0">
+              <h5 class="font-bold text-xs text-brand-dark truncate">${song.title}</h5>
+              <p class="text-[10px] text-slate-400 truncate">${song.artist}</p>
             </div>
           </div>
-          <div class="flex items-center space-x-2">
-            <button onclick="copySongLink(${song.id})" class="text-slate-400 hover:text-brand text-xs" title="Copy Link">
+          <div class="flex items-center space-x-2 shrink-0">
+            <button onclick="copySongLink(${song.originalIndex})" class="text-slate-400 hover:text-brand text-xs" title="Copy Link">
               <i class="fa-solid fa-link"></i>
             </button>
-            <button onclick="triggerSongDownload(${song.id})" class="text-emerald-600 text-xs hover:scale-110 transition" title="Download MP3">
+            <button onclick="triggerSongDownload(${song.originalIndex})" class="text-emerald-600 text-xs hover:scale-110 transition" title="Download MP3">
               <i class="fa-solid fa-circle-arrow-down text-base"></i>
             </button>
           </div>
@@ -1684,13 +1610,19 @@
             const html = artistsData.map(artist => `
         <div class="bg-brand-bg/60 p-4 rounded-2xl border border-slate-200 text-center hover:bg-white hover:shadow-md transition flex flex-col justify-between group">
           <div>
-            <img src="${artist.img}" class="w-20 h-20 mx-auto rounded-full object-cover border-2 border-brand/20 group-hover:scale-105 transition mb-2 shadow-sm" alt="${artist.name}">
+            <img src="${artist.img}" onerror="this.src='${FALLBACK_ARTIST}'" class="w-20 h-20 mx-auto rounded-full object-cover border-2 border-brand/20 group-hover:scale-105 transition mb-2 shadow-sm bg-slate-100" alt="${artist.name}">
             <h4 class="font-bold text-sm text-brand-dark">${artist.name}</h4>
             <p class="text-[11px] text-slate-500 mb-3">${artist.genre}</p>
           </div>
-          <button onclick="openArtistModal(${artist.id})" class="w-full bg-brand/10 hover:bg-brand hover:text-white text-brand font-bold py-1.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-circle-info"></i> More Info
-          </button>
+          <div class="flex gap-1.5">
+            <button onclick="openArtistModal('${artist.id}')" class="flex-1 bg-brand/10 hover:bg-brand hover:text-white text-brand font-bold py-1.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-circle-info"></i> More Info
+            </button>
+            ${isAdminLoggedIn ? `
+            <button onclick="deleteArtist('${artist.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold py-1.5 px-2.5 rounded-xl text-xs transition" title="Delete Artist">
+              <i class="fa-solid fa-trash"></i>
+            </button>` : ''}
+          </div>
         </div>
       `).join('');
 
@@ -1698,11 +1630,89 @@
             if (allArtists) allArtists.innerHTML = html;
         }
 
+        function renderAdminLists() {
+            const adminSongs = document.getElementById('admin-songs-list');
+            const adminNews = document.getElementById('admin-news-list');
+            const adminArtists = document.getElementById('admin-artists-list');
+
+            if (adminSongs) {
+                adminSongs.innerHTML = songsData.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-4">No songs available.</p>`
+                    : songsData.map(song => `
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${song.cover}" onerror="this.src='${FALLBACK_COVER}'" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-xs text-brand-dark truncate">${song.title}</p>
+                                    <p class="text-[11px] text-slate-500 truncate">${song.artist}</p>
+                                </div>
+                            </div>
+                            <button onclick="deleteSong('${song.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `).join('');
+            }
+
+            if (adminNews) {
+                adminNews.innerHTML = newsArticles.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-4">No news posts available.</p>`
+                    : newsArticles.map(article => `
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${article.img}" onerror="this.src='${FALLBACK_NEWS}'" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-xs text-brand-dark truncate">${article.title}</p>
+                                    <p class="text-[11px] text-slate-500 truncate">${article.date}</p>
+                                </div>
+                            </div>
+                            <button onclick="deleteNews('${article.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition shrink-0 flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `).join('');
+            }
+
+            if (adminArtists) {
+                adminArtists.innerHTML = artistsData.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-4 col-span-full">No artists available.</p>`
+                    : artistsData.map(artist => `
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="${artist.img}" onerror="this.src='${FALLBACK_ARTIST}'" class="w-9 h-9 rounded-full object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-xs text-brand-dark truncate">${artist.name}</p>
+                                    <p class="text-[10px] text-slate-500 truncate">${artist.genre}</p>
+                                </div>
+                            </div>
+                            <button onclick="deleteArtist('${artist.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white p-1.5 rounded-lg text-xs transition shrink-0" title="Delete Artist">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function updateAdminStats() {
+            const totalSongsEl = document.getElementById('stat-total-songs');
+            const totalArticlesEl = document.getElementById('stat-total-articles');
+            const totalArtistsEl = document.getElementById('stat-total-artists');
+            const totalDownloadsEl = document.getElementById('stat-total-downloads');
+
+            if (totalSongsEl) totalSongsEl.innerText = songsData.length;
+            if (totalArticlesEl) totalArticlesEl.innerText = newsArticles.length;
+            if (totalArtistsEl) totalArtistsEl.innerText = artistsData.length;
+
+            const totalDownloads = songsData.reduce((sum, s) => sum + (parseInt(s.downloads) || 0), 0);
+            if (totalDownloadsEl) totalDownloadsEl.innerText = totalDownloads.toLocaleString();
+        }
+
         function openArtistModal(id) {
-            const artist = artistsData.find(a => a.id === id);
+            const artist = artistsData.find(a => String(a.id) === String(id));
             if (!artist) return;
 
             document.getElementById('modal-artist-img').src = artist.img;
+            document.getElementById('modal-artist-img').onerror = function() { this.src = FALLBACK_ARTIST; };
             document.getElementById('modal-artist-name').innerText = artist.name;
             document.getElementById('modal-artist-genre').innerText = artist.genre;
             document.getElementById('modal-artist-bio').innerText = artist.bio;
@@ -1727,13 +1737,14 @@
         }
 
         function openArticleModal(id) {
-            const article = newsArticles.find(a => a.id === id);
+            const article = newsArticles.find(a => String(a.id) === String(id));
             if (!article) return;
 
             document.getElementById('modal-article-cat').innerText = article.category;
             document.getElementById('modal-article-title').innerText = article.title;
             document.getElementById('modal-article-meta').innerText = `${article.date} • By ${article.author}`;
             document.getElementById('modal-article-img').src = article.img;
+            document.getElementById('modal-article-img').onerror = function() { this.src = FALLBACK_NEWS; };
             document.getElementById('modal-article-content').innerText = article.content;
 
             openModal('article-modal');
@@ -1746,11 +1757,13 @@
                 return;
             }
 
-            const filtered = songsData.filter(s =>
-                s.title.toLowerCase().includes(query) ||
-                s.artist.toLowerCase().includes(query) ||
-                s.genre.toLowerCase().includes(query)
-            );
+            const filtered = songsData
+                .map((song, idx) => ({ ...song, originalIndex: idx }))
+                .filter(s =>
+                    s.title.toLowerCase().includes(query) ||
+                    s.artist.toLowerCase().includes(query) ||
+                    s.genre.toLowerCase().includes(query)
+                );
 
             const homeGrid = document.getElementById('home-songs-grid');
             if (homeGrid) {
@@ -1759,12 +1772,13 @@
                 } else {
                     homeGrid.innerHTML = filtered.map(song => `
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex gap-4 items-center">
-              <img src="${song.cover}" class="w-16 h-16 rounded-xl object-cover" alt="Cover">
+              <img src="${song.cover}" onerror="this.src='${FALLBACK_COVER}'" class="w-16 h-16 rounded-xl object-cover" alt="Cover">
               <div class="min-w-0 flex-1">
                 <h4 class="font-bold text-sm text-brand-dark truncate">${song.title}</h4>
                 <p class="text-xs text-slate-500 truncate">${song.artist}</p>
               </div>
-              <button onclick="triggerSongDownload(${song.id})" class="bg-emerald-600 text-white p-2 rounded-lg text-xs"><i class="fa-solid fa-download"></i></button>
+              <button onclick="playSong(${song.originalIndex})" class="bg-brand text-white p-2 rounded-lg text-xs"><i class="fa-solid fa-play"></i></button>
+              <button onclick="triggerSongDownload(${song.originalIndex})" class="bg-emerald-600 text-white p-2 rounded-lg text-xs"><i class="fa-solid fa-download"></i></button>
             </div>
           `).join('');
                 }
@@ -1781,10 +1795,10 @@
             const selectedGenre = document.getElementById('genre-filter').value;
             const selectedSort = document.getElementById('sort-filter').value;
 
-            let filtered = [...songsData];
+            let filtered = songsData.map((song, idx) => ({ ...song, originalIndex: idx }));
 
             if (selectedGenre !== 'ALL') {
-                filtered = filtered.filter(s => s.genre === selectedGenre);
+                filtered = filtered.filter(s => s.genre.toLowerCase() === selectedGenre.toLowerCase());
             }
 
             if (selectedSort === 'popular') {
@@ -1794,18 +1808,23 @@
             }
 
             const allGrid = document.getElementById('all-songs-grid');
-            allGrid.innerHTML = filtered.map(song => `
+            allGrid.innerHTML = filtered.length === 0
+                ? `<p class="col-span-full text-xs text-slate-500 text-center py-8">No songs found in this category.</p>`
+                : filtered.map(song => `
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div class="flex gap-4 items-center">
-            <img src="${song.cover}" class="w-16 h-16 rounded-xl object-cover shrink-0" alt="Cover">
+            <img src="${song.cover}" onerror="this.src='${FALLBACK_COVER}'" class="w-16 h-16 rounded-xl object-cover shrink-0" alt="Cover">
             <div class="min-w-0 flex-1">
               <span class="text-[9px] font-black uppercase text-brand bg-brand-light px-2 py-0.5 rounded-full">${song.genre}</span>
               <h4 class="font-bold text-sm text-brand-dark truncate mt-1">${song.title}</h4>
               <p class="text-xs text-slate-500 truncate">${song.artist}</p>
             </div>
+            <button onclick="playSong(${song.originalIndex})" class="w-8 h-8 rounded-lg bg-brand-light text-brand hover:bg-brand hover:text-white transition flex items-center justify-center text-xs">
+              <i class="fa-solid fa-play"></i>
+            </button>
           </div>
           <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <button onclick="triggerSongDownload(${song.id})" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+            <button onclick="triggerSongDownload(${song.originalIndex})" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
               <i class="fa-solid fa-download"></i> Download MP3
             </button>
           </div>
@@ -1817,21 +1836,23 @@
             if (cat === 'ALL') {
                 renderNewsGrid();
             } else {
-                const filtered = newsArticles.filter(a => a.category === cat);
+                const filtered = newsArticles.filter(a => a.category.toUpperCase() === cat.toUpperCase());
                 const allNewsGrid = document.getElementById('all-news-grid');
-                allNewsGrid.innerHTML = filtered.map(article => `
+                allNewsGrid.innerHTML = filtered.length === 0
+                    ? `<p class="col-span-full text-xs text-slate-500 text-center py-8">No articles in this category.</p>`
+                    : filtered.map(article => `
           <article class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
-            <img src="${article.img}" class="w-32 h-24 object-cover rounded-xl" alt="News Image">
+            <img src="${article.img}" onerror="this.src='${FALLBACK_NEWS}'" class="w-32 h-24 object-cover rounded-xl" alt="News Image">
             <div>
               <span class="text-[10px] text-brand font-bold uppercase">${article.category}</span>
-              <h4 class="font-bold text-sm text-brand-dark mt-1">${article.title}</h4>
+              <h4 onclick="openArticleModal('${article.id}')" class="font-bold text-sm text-brand-dark mt-1 cursor-pointer hover:text-brand">${article.title}</h4>
             </div>
           </article>
         `).join('');
             }
         }
 
-        // ================= ADMIN & USER AUTH =================
+        // ================= ADMIN AUTH & PERMANENT CRUD ACTIONS =================
         function promptAdminLogin() {
             if (isAdminLoggedIn) {
                 switchTab('admin');
@@ -1840,137 +1861,211 @@
             }
         }
 
-        function verifyAdminPasscode(e) {
+        async function verifyAdminPasscode(e) {
             e.preventDefault();
             const inputPass = document.getElementById('admin-passcode-input').value;
+            const fd = new FormData();
+            fd.append('action', 'admin_login');
+            fd.append('password', inputPass);
 
-            if (inputPass === ADMIN_PASSCODE) {
-                isAdminLoggedIn = true;
-                closeModal('admin-password-modal');
-                switchTab('admin');
-            } else {
-                document.getElementById('admin-passcode-error').classList.remove('hidden');
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    isAdminLoggedIn = true;
+                    document.getElementById('admin-passcode-error').classList.add('hidden');
+                    document.getElementById('admin-passcode-input').value = '';
+                    closeModal('admin-password-modal');
+                    refreshAllUI();
+                    switchTab('admin');
+                } else {
+                    document.getElementById('admin-passcode-error').classList.remove('hidden');
+                }
+            } catch (err) {
+                alert("Server error: Ensure api.php is hosted on a PHP server.");
             }
         }
 
-        function lockAdminPortal() {
+        async function lockAdminPortal() {
+            const fd = new FormData();
+            fd.append('action', 'admin_logout');
+            await fetch(API_URL, { method: 'POST', body: fd });
             isAdminLoggedIn = false;
+            refreshAllUI();
             switchTab('home');
         }
 
-        function handleAdminUploadSong(e) {
+        async function handleAdminUploadSong(e) {
             e.preventDefault();
-            const title = document.getElementById('upload-song-title').value;
-            const artist = document.getElementById('upload-artist-name').value;
-            const genre = document.getElementById('upload-genre').value;
+            const btn = document.getElementById('btn-submit-song');
+            const origText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "Uploading to server...";
 
-            const audioFileInput = document.getElementById('upload-audio-file');
-            const coverFileInput = document.getElementById('upload-cover-file');
+            const fd = new FormData();
+            fd.append('action', 'add_song');
+            fd.append('title', document.getElementById('upload-song-title').value);
+            fd.append('artist', document.getElementById('upload-artist-name').value);
+            fd.append('genre', document.getElementById('upload-genre').value);
 
-            if (!audioFileInput.files || audioFileInput.files.length === 0) {
-                alert("Please select an MP3 audio file from your device.");
-                return;
+            const coverInput = document.getElementById('upload-cover-file');
+            if (coverInput.files.length > 0) {
+                fd.append('coverFile', coverInput.files[0]);
+            }
+            const audioInput = document.getElementById('upload-audio-file');
+            if (audioInput.files.length > 0) {
+                fd.append('audioFile', audioInput.files[0]);
             }
 
-            const audioFileObj = audioFileInput.files[0];
-            const audioUrl = URL.createObjectURL(audioFileObj);
-
-            let coverUrl = "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80";
-            if (coverFileInput.files && coverFileInput.files.length > 0) {
-                coverUrl = URL.createObjectURL(coverFileInput.files[0]);
-            }
-
-            const newSong = {
-                id: songsData.length,
-                title: title,
-                artist: artist,
-                genre: genre,
-                cover: coverUrl,
-                audioFile: audioUrl,
-                streams: 1,
-                downloads: 0
-            };
-
-            songsData.unshift(newSong);
-            renderSongGrid('all');
-            renderTopCharts();
-            document.getElementById('stat-total-songs').innerText = songsData.length;
-
-            closeModal('add-song-modal');
-            alert(`Success! "${title}" by ${artist} has been uploaded from your device and published.`);
-            e.target.reset();
-        }
-
-        function handleAdminAddArtist(e) {
-            e.preventDefault();
-            const name = document.getElementById('artist-input-name').value;
-            const genre = document.getElementById('artist-input-genre').value;
-            const bio = document.getElementById('artist-input-bio').value;
-            const imgInput = document.getElementById('artist-input-img');
-
-            let imgUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80";
-            if (imgInput.files && imgInput.files.length > 0) {
-                imgUrl = URL.createObjectURL(imgInput.files[0]);
-            }
-
-            const newArtist = {
-                id: artistsData.length,
-                name: name,
-                genre: genre,
-                img: imgUrl,
-                bio: bio,
-                socials: {
-                    facebook: "https://facebook.com",
-                    instagram: "https://instagram.com"
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                    closeModal('add-song-modal');
+                    e.target.reset();
+                    alert("Song uploaded and saved permanently!");
+                } else {
+                    alert(json.message || "Failed to upload song.");
                 }
-            };
-
-            artistsData.push(newArtist);
-            renderArtistsGrid();
-            document.getElementById('stat-total-artists').innerText = artistsData.length;
-
-            closeModal('add-artist-modal');
-            alert(`Artist Profile for "${name}" created successfully!`);
-            e.target.reset();
+            } catch (err) {
+                alert("Upload failed. Check file size or PHP server settings.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = origText;
+            }
         }
 
-        function handleAdminAddNews(e) {
-            e.preventDefault();
-            const title = document.getElementById('news-input-title').value;
-            const category = document.getElementById('news-input-cat').value;
-            const snippet = document.getElementById('news-input-snippet').value;
-            const content = document.getElementById('news-input-content').value;
-            const imgInput = document.getElementById('news-input-img');
+        async function deleteSong(id) {
+            if (!confirm("Are you sure you want to permanently delete this song?")) return;
+            const fd = new FormData();
+            fd.append('action', 'delete_song');
+            fd.append('id', id);
 
-            let imgUrl = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80";
-            if (imgInput.files && imgInput.files.length > 0) {
-                imgUrl = URL.createObjectURL(imgInput.files[0]);
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                } else {
+                    alert(json.message || "Error deleting song.");
+                }
+            } catch (err) {
+                alert("Request failed.");
+            }
+        }
+
+        async function handleAdminAddNews(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit-news');
+            const origText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "Publishing...";
+
+            const fd = new FormData();
+            fd.append('action', 'add_news');
+            fd.append('title', document.getElementById('news-input-title').value);
+            fd.append('category', document.getElementById('news-input-cat').value);
+            fd.append('snippet', document.getElementById('news-input-snippet').value);
+            fd.append('content', document.getElementById('news-input-content').value);
+
+            const imgInput = document.getElementById('news-input-img');
+            if (imgInput.files.length > 0) {
+                fd.append('imgFile', imgInput.files[0]);
             }
 
-            const todayDate = new Date().toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            });
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                    closeModal('add-news-modal');
+                    e.target.reset();
+                    alert("News post published and saved permanently!");
+                } else {
+                    alert(json.message || "Failed to publish news.");
+                }
+            } catch (err) {
+                alert("Publish failed.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = origText;
+            }
+        }
 
-            const newArticle = {
-                id: newsArticles.length,
-                title: title,
-                category: category,
-                author: "Boligeria Editor",
-                date: todayDate,
-                img: imgUrl,
-                snippet: snippet,
-                content: content
-            };
+        async function deleteNews(id) {
+            if (!confirm("Are you sure you want to permanently delete this news post?")) return;
+            const fd = new FormData();
+            fd.append('action', 'delete_news');
+            fd.append('id', id);
 
-            newsArticles.unshift(newArticle);
-            renderNewsGrid();
-            document.getElementById('stat-total-articles').innerText = newsArticles.length;
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                } else {
+                    alert(json.message || "Error deleting news post.");
+                }
+            } catch (err) {
+                alert("Request failed.");
+            }
+        }
 
-            closeModal('add-news-modal');
-            alert(`News Post "${title}" published successfully!`);
-            e.target.reset();
+        async function handleAdminAddArtist(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit-artist');
+            const origText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "Saving...";
+
+            const fd = new FormData();
+            fd.append('action', 'add_artist');
+            fd.append('name', document.getElementById('artist-input-name').value);
+            fd.append('genre', document.getElementById('artist-input-genre').value);
+            fd.append('bio', document.getElementById('artist-input-bio').value);
+
+            const imgInput = document.getElementById('artist-input-img');
+            if (imgInput.files.length > 0) {
+                fd.append('imgFile', imgInput.files[0]);
+            }
+
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                    closeModal('add-artist-modal');
+                    e.target.reset();
+                    alert("Artist profile saved permanently!");
+                } else {
+                    alert(json.message || "Failed to save artist.");
+                }
+            } catch (err) {
+                alert("Save failed.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = origText;
+            }
+        }
+
+        async function deleteArtist(id) {
+            if (!confirm("Are you sure you want to permanently remove this artist profile?")) return;
+            const fd = new FormData();
+            fd.append('action', 'delete_artist');
+            fd.append('id', id);
+
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: fd });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    await loadDatabase();
+                } else {
+                    alert(json.message || "Error deleting artist.");
+                }
+            } catch (err) {
+                alert("Request failed.");
+            }
         }
 
         function handleUserLogin(e) {
